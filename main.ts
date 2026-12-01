@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  `My fridge advised me to eat the cake at midnight because calories consumed in the dark don't count. It is a fridge. I trust it.`;
+  `My fridge advised me to eat the cake at midnight because calories eaten in the dark don't count. It is a fridge. It has never lied to me.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
