@@ -1,13 +1,15 @@
-// Your Fridge's Worst Advice — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// The fridge's worst advice, in one line.
+// Leftover pizza, aged long enough to qualify as vintage,
+// plus a bold legal theory about expiration dates.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  `My fridge advised me to eat the cake at midnight because calories eaten in the dark don't count. It is a fridge. It has never lied to me.`;
+function fridgeAdvice(): string {
+  const pizza = "the leftover pizza has been in there so long it's practically an antique now";
+  const dates = "the expiration date is just a suggestion from a coward";
+  return `My fridge told me ${pizza}, and that ${dates}.`;
+}
 
+const line = fridgeAdvice();
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+writeFileSync("/output/entry.txt", line, "utf8");
+console.log(line);
